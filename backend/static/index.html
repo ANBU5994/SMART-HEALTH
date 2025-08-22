@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART HEALTH MONITORING AND GUIDANCE FOR NON COMMUNICABLE DISEASES BY ML</title>
+    <meta name="description" content="Smart health monitoring and diabetes prediction using Machine Learning. Secure login, predictions, and patient records with a clean, mobile-responsive UI.">
+    <meta name="theme-color" content="#2193b0">
+    <meta property="og:title" content="Smart Health Monitoring & Guidance">
+    <meta property="og:description" content="Diabetes prediction system with a modern, minimal UI and secure patient records.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="home" role="banner">
+        <div class="nav-inner">
+            <div class="brand" aria-label="Brand">
+                <span class="brand-logo" aria-hidden="true">SH</span>
+                <a href="#home" class="brand-name">Smart Health</a>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav class="site-nav" role="navigation" aria-label="Primary">
+                <ul>
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#predictTab" class="nav-link" data-tab="predictTab">Predict</a></li>
+            <li><a href="#recordsTab" class="nav-link" data-tab="recordsTab">Records</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#collaborators" class="nav-link">Collaborators</a></li>
+                    <li><a href="#institution" class="nav-link">Institution</a></li>
+            <li class="auth-links when-logged-out"><a href="#loginTab" class="nav-link" data-tab="loginTab">Login</a></li>
+            <li class="auth-links when-logged-out"><a href="#registerTab" class="nav-link" data-tab="registerTab">Register</a></li>
+                    <li class="auth-links when-logged-in"><button id="navLogoutBtn" class="linklike" type="button">Logout</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="main">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>AI BASED SMART HEALTH MONITORING AND GUIDANCE FOR NCDS BY ML</h1>
+                <p>Predict diabetes risk and manage patient records with a clean, fast, and secure experience by Machine Learning Techniques.</p>
+                <div class="hero-cta">
+                    <a href="#predictTab" data-tab="predictTab" class="btn btn-primary nav-link">Predict Now</a>
+                    <a href="#recordsTab" data-tab="recordsTab" class="btn btn-secondary nav-link">View Records</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('loginTab')">Login</button>
+            <button class="tab-btn" onclick="showTab('registerTab')">Register</button>
+            <button class="tab-btn" onclick="showTab('predictTab')" id="predictTabBtn" style="display:none;">Predict</button>
+            <button class="tab-btn" onclick="showTab('recordsTab')" id="recordsTabBtn" style="display:none;">Records</button>
+        </div>
+        <section id="login" class="section"></section>
+        <div id="loginTab" class="tab-content" style="display:block;" aria-labelledby="Login">
+            <form id="loginForm">
+                <input name="username" placeholder="Username" required>
+                <input name="password" type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <div id="loginResult"></div>
+        </div>
+        <section id="register" class="section"></section>
+        <div id="registerTab" class="tab-content" style="display:none;" aria-labelledby="Register">
+            <form id="registerForm">
+                <input name="newUsername" placeholder="New Username" required>
+                <input name="newPassword" type="password" placeholder="New Password" required>
+                <input name="passKey" type="password" placeholder="Pass Key (Required: 1234)" required>
+                <button type="submit">Register</button>
+            </form>
+            <div id="registerResult"></div>
+        </div>
+        <section id="predict" class="section"></section>
+        <div id="predictTab" class="tab-content" style="display:none;" aria-labelledby="Predict">
+            <form id="diabetesForm">
+                <input name="PatientName" placeholder="Patient Name" required>
+                <input name="PatientID" placeholder="Patient ID" required>
+                <input name="Pregnancies" type="number" placeholder="Pregnancies" required>
+                <input name="Glucose" type="number" placeholder="Glucose" required>
+                <input name="BloodPressure" type="number" placeholder="Blood Pressure" required>
+                <input name="SkinThickness" type="number" placeholder="Skin Thickness" required>
+                <input name="Insulin" type="number" placeholder="Insulin" required>
+                <input name="BMI" type="number" step="0.1" placeholder="BMI" required>
+                <input name="DiabetesPedigreeFunction" type="number" step="0.01" placeholder="Diabetes Pedigree Function" required>
+                <input name="Age" type="number" placeholder="Age" required>
+                <button type="submit">Predict</button>
+            </form>
+            <div id="result"></div>
+        </div>
+    <section id="records-section" class="section" aria-hidden="true"></section>
+        <div id="recordsTab" class="tab-content" style="display:none;" aria-labelledby="Records">
+            <h2>Patient Records</h2>
+            <div class="btn-row" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                <button class="tab-btn" onclick="loadPatients()">Load Records</button>
+                <button class="tab-btn" onclick="downloadRecords('excel')">Download Excel</button>
+                <button class="tab-btn" onclick="downloadRecords('csv')">Download CSV</button>
+                <button class="tab-btn" onclick="downloadRecords('json')">Download JSON</button>
+                <button class="tab-btn" onclick="downloadRecords('pdf')">Download PDF</button>
+            </div>
+            <div id="records"></div>
+        </div>
+        </div>
+    </main>
+
+    <section class="info-sections" aria-label="About and Partners">
+        <article id="about" class="info-card">
+            <h3>About Us</h3>
+            <p>Our mission is to create innovative, user-friendly, and impactful digital solutions. One of our flagship initiatives is:</p>
+            <h4>Smart Health Monitoring and Guidance for Non-Communicable Diseases</h4>
+            <p>This project focuses on improving healthcare management for conditions such as diabetes, hypertension, and cardiovascular diseases. The system offers:</p>
+            <ul class="feature-list">
+                <li><strong>Personalized Health Tracking:</strong> Allows users to input and monitor vital health data.</li>
+                <li><strong>Preventive Guidance:</strong> Provides tips for lifestyle changes and preventive measures.</li>
+                <li><strong>Risk Analysis:</strong> Uses data analytics and AI models to predict risk factors early.</li>
+                <li><strong>User-Friendly Interface:</strong> Displays health metrics in visual and numerical formats for easy understanding.</li>
+            </ul>
+            <p>Our goal is to empower individuals and healthcare professionals with tools that enhance early detection and promote better health outcomes.</p>
+        </article>
+
+        <article id="collaborators" class="info-card">
+            <h3>Collaborators</h3>
+            <ul class="collab-list">
+                <li><span class="name">Anbazhagan R</span> <span class="role">– IV Year, AI &amp; DS</span></li>
+                <li><span class="name">Santhosh P</span> <span class="role">– IV Year, AI &amp; DS</span></li>
+            </ul>
+            <h4>Special Thanks</h4>
+            <ul class="thanks-list">
+                <li>Mrs. Geetha L – HOD, AI &amp; DS</li>
+            </ul>
+        </article>
+
+        <article id="institution" class="info-card">
+            <h3>Institution</h3>
+            <p>Vel Tech High Tech  Dr. Rangarajan &amp; Dr. Sakunthala Engineering College</p>
+        </article>
+    </section>
+    <script>
+    // Global auth state; mirror on window for any inline checks
+    let isLoggedIn = false; window.isLoggedIn = isLoggedIn;
+    function showTab(tabId) {
+        document.getElementById('loginTab').style.display = tabId === 'loginTab' ? 'block' : 'none';
+        document.getElementById('registerTab').style.display = tabId === 'registerTab' ? 'block' : 'none';
+        document.getElementById('predictTab').style.display = tabId === 'predictTab' ? 'block' : 'none';
+        document.getElementById('recordsTab').style.display = tabId === 'recordsTab' ? 'block' : 'none';
+        var btns = document.getElementsByClassName('tab-btn');
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.remove('active');
+        }
+        if(tabId === 'loginTab') btns[0].classList.add('active');
+        else if(tabId === 'registerTab') btns[1].classList.add('active');
+        else if(tabId === 'predictTab') btns[2].classList.add('active');
+        else if(tabId === 'recordsTab') btns[3].classList.add('active');
+    }
+
+    document.getElementById('loginForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const formData = Object.fromEntries(new FormData(e.target));
+        try {
+            const response = await fetch('/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username: formData.username, password: formData.password})
+            });
+            const result = await response.json();
+            if (result.success) {
+                isLoggedIn = true; window.isLoggedIn = true;
+                document.getElementById('loginResult').innerHTML = '<span style="color:green;">Login successful!</span>';
+                document.getElementById('predictTabBtn').style.display = '';
+                document.getElementById('recordsTabBtn').style.display = '';
+                document.getElementById('logoutBtn').style.display = '';
+                if (typeof syncAuthUI === 'function') { try { syncAuthUI(); } catch(_){} }
+                showTab('predictTab');
+            } else {
+                document.getElementById('loginResult').innerHTML = `<span style="color:red;">${result.message || 'Invalid username or password.'}</span>`;
+            }
+        } catch (error) {
+            document.getElementById('loginResult').innerHTML = `<span style="color:red;">Error: ${error.message}</span>`;
+        }
+    };
+    function logout() {
+        isLoggedIn = false; window.isLoggedIn = false;
+    document.getElementById('predictTabBtn').style.display = 'none';
+    document.getElementById('recordsTabBtn').style.display = 'none';
+    document.getElementById('logoutBtn').style.display = 'none';
+        showTab('loginTab');
+        document.getElementById('loginResult').innerHTML = '<span style="color:blue;">You have been logged out.</span>';
+    }
+
+    document.getElementById('registerForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const formData = Object.fromEntries(new FormData(e.target));
+        try {
+            const response = await fetch('/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    username: formData.newUsername,
+                    password: formData.newPassword,
+                    passKey: formData.passKey
+                })
+            });
+            const result = await response.json();
+            if (result.success) {
+                document.getElementById('registerResult').innerHTML = '<span style="color:green;">Registration successful! You can now login.</span>';
+            } else {
+                document.getElementById('registerResult').innerHTML = `<span style="color:red;">${result.message || 'Registration failed.'}</span>`;
+            }
+        } catch (error) {
+            document.getElementById('registerResult').innerHTML = `<span style="color:red;">Error: ${error.message}</span>`;
+        }
+    };
+    </script>
+        <div style="display: flex; justify-content: center; margin-top: 30px;">
+                <button class="tab-btn" id="logoutBtn" style="display:none; background:#dc3545; width:160px; font-size:18px;" onclick="logout()">Logout</button>
+        </div>
+        <script>
+            // Mobile nav toggle
+            const navToggle = document.querySelector('.nav-toggle');
+            const siteNav = document.querySelector('.site-nav');
+            navToggle?.addEventListener('click', () => {
+                const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+                navToggle.setAttribute('aria-expanded', String(!expanded));
+                siteNav?.classList.toggle('open');
+            });
+
+            // Delegated nav handling for all .nav-link (header, hero, footer)
+            document.addEventListener('click', (e) => {
+                const link = e.target.closest('.nav-link');
+                if (!link) return;
+                const tab = link.getAttribute('data-tab');
+                if (!tab) return; // regular anchors (About/Home) fall through to default behavior
+                e.preventDefault();
+                let targetId = tab;
+                if (!isLoggedIn && (tab === 'predictTab' || tab === 'recordsTab')) {
+                    targetId = 'loginTab';
+                    showTab(targetId);
+                    const lr = document.getElementById('loginResult');
+                    if (lr) lr.innerHTML = '<span style="color:#b7791f">Please login to access this section.</span>';
+                } else {
+                    showTab(targetId);
+                }
+                // Smooth scroll to the tab we actually showed
+                const el = document.getElementById(targetId);
+                el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                siteNav?.classList.remove('open');
+                navToggle?.setAttribute('aria-expanded', 'false');
+            });
+
+            // Sync header auth links with login state
+            function syncAuthUI() {
+                document.querySelectorAll('.when-logged-out').forEach(el => el.style.display = isLoggedIn ? 'none' : '');
+                document.querySelectorAll('.when-logged-in').forEach(el => el.style.display = isLoggedIn ? '' : 'none');
+            }
+            syncAuthUI();
+            document.getElementById('navLogoutBtn')?.addEventListener('click', () => { logout(); syncAuthUI(); });
+        </script>
+        <script src="/static/script.js" defer></script>
+        <footer class="site-footer" role="contentinfo">
+        <div class="footer-grid">
+                        <div class="footer-col">
+                                <h4 tabindex="0">Quick Links</h4>
+                                <div class="footer-col-body">
+                                <ul>
+                    <li><a href="#predictTab" data-tab="predictTab" class="footer-link nav-link ico ico-predict" title="Go to Predict">Predict</a></li>
+                    <li><a href="#recordsTab" data-tab="recordsTab" class="footer-link nav-link ico ico-records" title="View Records">Records</a></li>
+                    <li><a href="#loginTab" data-tab="loginTab" class="footer-link nav-link ico ico-login" title="Login">Login</a></li>
+                    <li><a href="#registerTab" data-tab="registerTab" class="footer-link nav-link ico ico-register" title="Register">Register</a></li>
+            <li><a href="#about" class="footer-link ico ico-about" title="About">About</a></li>
+            <li><a href="#collaborators" class="footer-link ico ico-collab" title="Collaborators">Collaborators</a></li>
+            <li><a href="#institution" class="footer-link ico ico-institution" title="Institution">Institution</a></li>
+                </ul>
+                                </div>
+            </div>
+                        <div class="footer-col">
+                                <h4 tabindex="0">Contact</h4>
+                                <div class="footer-col-body">
+                                <ul>
+            <li class="contact-item mail">Email: <a class="footer-link" href="mailto:vh11902_ai22@velhightech.com" title="Email us">vh11902_ai22@velhightech.com</a></li>
+            <li class="contact-item phone">Phone: <a class="footer-link" href="tel:+919499968332" title="Call us">+91 94999 68332</a></li>
+            <li class="contact-item location">Location: <a class="footer-link" href="https://maps.google.com/?q=Chennai, India" target="_blank" rel="noopener" title="Open in Maps">Chennai, India</a></li>
+                </ul>
+                            <iframe class="map-embed" title="Map: Chennai, India" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Chennai%2C%20India&output=embed"></iframe>
+                                </div>
+            </div>
+                        <div class="footer-col">
+                                <h4 tabindex="0">Follow Us</h4>
+                                <div class="footer-col-body">
+                                <div class="social-row">
+            <a aria-label="Facebook" title="Follow us on Facebook" href="#" class="social-icon" data-brand="fb">f</a>
+            <a aria-label="X" title="Follow us on X (Twitter)" href="#" class="social-icon" data-brand="x">x</a>
+            <a aria-label="LinkedIn" title="Follow us on LinkedIn" href="#" class="social-icon" data-brand="in">in</a>
+            <a aria-label="YouTube" title="Subscribe on YouTube" href="#" class="social-icon" data-brand="yt">▶</a>
+                </div>
+                                </div>
+            </div>
+        </div>
+                <div class="footer-bottom">
+                        <div class="footer-tagline">Building smart, user-friendly digital healthcare tools.</div>
+                        <div>Developed by ANBAZHAGAN R AI&amp;DS IV YEAR · © <span id="year">2025</span> Smart Health</div>
+                </div>
+    </footer>
+
+        <button id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
+
+        <script>
+            // Footer: dynamic year
+            (function(){
+                const y = document.getElementById('year');
+                if (y) y.textContent = new Date().getFullYear();
+            })();
+            // Footer: collapsible sections on small screens
+            (function(){
+                const cols = document.querySelectorAll('.site-footer .footer-col');
+                function isMobile(){ return window.matchMedia('(max-width: 600px)').matches; }
+                function setInitial(){
+                    cols.forEach(col => {
+                        if (isMobile()) col.classList.remove('open');
+                        else col.classList.add('open');
+                    });
+                }
+                setInitial();
+                window.addEventListener('resize', setInitial);
+                cols.forEach(col => {
+                    const h = col.querySelector('h4');
+                    h?.addEventListener('click', () => { if (isMobile()) col.classList.toggle('open'); });
+                    h?.addEventListener('keypress', (e) => { if (isMobile() && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); col.classList.toggle('open'); } });
+                });
+            })();
+            // Back to top
+            (function(){
+                const btn = document.getElementById('backToTop');
+                function onScroll(){
+                    if (window.scrollY > 220) btn.classList.add('show'); else btn.classList.remove('show');
+                }
+                window.addEventListener('scroll', onScroll);
+                btn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+                onScroll();
+            })();
+        </script>
+</body>
+</html>
